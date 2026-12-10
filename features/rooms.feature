@@ -15,3 +15,8 @@ Feature: Ver as salas livres
     When procuro sala para 8 pessoas às 10:00
     Then não aparece nenhuma sala disponível
     And vejo a reserva da equipa "Marketing" na sala "Lisboa"
+
+  Scenario: A sala é demasiado pequena
+    Given a sala "Porto" tem 4 lugares e está livre às 10:00
+    When procuro sala para 8 pessoas às 10:00
+    Then a sala "Porto" não aparece disponível
