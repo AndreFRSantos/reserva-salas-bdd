@@ -1,0 +1,39 @@
+name: Testes BDD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  behave:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar o Behave
+        run: pip install -r requirements.txt
+
+      - name: Correr os cenários
+        id: testes
+        continue-on-error: true
+        run: behave -f json -o resultados.json -f pretty
+
+      - name: Gerar a documentação viva
+        if: always()
+        run: python relatorio.py resultados.json relatorio.html
+
+      - name: Guardar o relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentacao-viva
+          path: relatorio.html
+
+      - name: Falhar se algum cenário falhou
+        if: steps.testes.outcome == 'failure'
+        run: exit 1
