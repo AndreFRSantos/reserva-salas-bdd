@@ -8,3 +8,10 @@ Feature: Ver as salas livres
     Given a sala "Lisboa" tem 10 lugares e está livre às 10:00
     When procuro sala para 8 pessoas às 10:00
     Then a sala "Lisboa" aparece disponível
+
+  Scenario: Todas as salas adequadas estão reservadas
+    Given a sala "Lisboa" tem 10 lugares e está reservada às 10:00 pela equipa "Marketing"
+    And a sala "Porto" tem 4 lugares e está livre às 10:00
+    When procuro sala para 8 pessoas às 10:00
+    Then não aparece nenhuma sala disponível
+    And vejo a reserva da equipa "Marketing" na sala "Lisboa"
