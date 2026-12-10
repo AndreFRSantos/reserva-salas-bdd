@@ -25,5 +25,4 @@ class SistemaReservas:
 
     def reservas_existentes(self, hora):
         """Devolve as reservas a essa hora, para o organizador ver quem ocupa as salas."""
-        # TODO: ainda por implementar
-        return []
+        return [(sala, equipa) for sala, h, equipa in self.reservas if h == hora]
